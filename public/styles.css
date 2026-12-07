@@ -1,0 +1,118 @@
+:root{
+  --papper:#FBF7EF;
+  --kant:#E3D9C7;
+  --ink:#2C2A26;
+  --damp:#6E6758;
+  --accent:#2B6E8C;
+  --accent2:#2F6E62;
+  --guld:#E8B94A;
+  --fel:#C9453D;
+  --kort:#EDF3F6;
+  --kortkant:#BFD2DB;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--papper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+
+/* ---------- startskärm ---------- */
+#startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
+.startinre{max-width:680px;width:100%;text-align:center;padding:8px 4px 20px}
+#startkotte svg{width:100px;height:100px;display:block;margin:0 auto 4px}
+h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
+.starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0;text-align:left}
+.starttext.liten{color:var(--damp);font-size:.95rem;text-align:center}
+.play{margin:14px auto 6px;display:block;min-width:200px;min-height:64px;font-size:1.4rem;font-weight:700;
+  background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 34px}
+.larare{margin-top:16px;text-align:left;background:#fff;border:1px solid var(--kant);border-radius:12px;padding:10px 16px}
+.larare summary{font-size:1rem;font-weight:700;color:var(--accent);cursor:pointer;padding:4px 0}
+.larare p{font-size:.9rem;line-height:1.45;color:var(--damp);margin:.4rem 0}
+.version{font-size:.8rem;color:var(--damp);margin:.7rem 0 0;text-align:center}
+
+/* ---------- HUD (Kottens hörn uppe till vänster lämnas tomt) ---------- */
+#hud{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px 6px 92px;flex-wrap:wrap}
+#nivaKnapp{min-height:44px;min-width:110px;font-size:1rem;font-weight:600;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:8px 16px;color:var(--ink)}
+.stjarna{color:var(--guld);font-size:1.4rem}
+#stjarnText{font-weight:700;font-size:1.2rem;min-width:1.4em}
+#prickar{margin-left:auto;display:flex;gap:6px;align-items:center}
+#prickar i{width:12px;height:12px;border-radius:50%;background:var(--kant);display:inline-block}
+#prickar i.gjord{background:var(--accent2)}
+#prickar i.nu{background:var(--guld);transform:scale(1.25)}
+#ljud{min-width:48px;min-height:48px;font-size:1.3rem;background:#fff;border:2px solid var(--kant);border-radius:12px}
+
+/* ---------- spelplan ---------- */
+#spel{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:6px 12px 10px 92px;min-height:0}
+#fragText{font-size:1.2rem;line-height:1.3;margin:2px 0 0;font-weight:600;max-width:980px}
+#scen{flex:1 1 auto;min-height:180px;display:flex}
+#kort{flex:1 1 auto;position:relative;background:var(--kort);border:3px solid var(--kortkant);border-radius:16px;padding:10px;display:flex;min-height:0}
+#platser{flex:1 1 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;min-height:0}
+#kotte{position:absolute;width:46px;height:46px;right:6px;bottom:4px;pointer-events:none;opacity:.9}
+#kotte svg{width:100%;height:100%;display:block}
+#kotte.hopp{animation:hopp .28s ease}
+@keyframes hopp{0%,100%{margin-top:0}45%{margin-top:-12px}}
+
+.plats{position:relative;min-height:56px;min-width:56px;background:#fff;border:3px dashed var(--kortkant);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}
+.plats svg{width:70%;height:70%;opacity:.22}
+.plats .namn{display:none}
+.plats.full{border-style:solid;border-color:var(--accent2);background:#EAF5EE}
+.plats.full svg{opacity:1;width:58%;height:58%}
+.plats.full .namn{display:block;position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:700;color:#1a6b39}
+.plats.pulse{animation:puls 1s ease infinite;border-color:var(--guld)}
+.plats.felval{border-color:var(--fel);animation:skaka .4s ease}
+.plats[data-slot="cpu"]{grid-column:1;grid-row:1}
+.plats[data-slot="ram"]{grid-column:2;grid-row:1}
+.plats[data-slot="ssd"]{grid-column:3;grid-row:1}
+.plats[data-slot="gpu"]{grid-column:1/3;grid-row:2}
+.plats[data-slot="nat"]{grid-column:3;grid-row:2}
+.plats[data-slot="flakt"]{grid-column:1;grid-row:3}
+.plats[data-slot="natagg"]{grid-column:2/4;grid-row:3}
+
+/* ---------- lådan med delar ---------- */
+#bricka{flex:0 0 auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.del{flex:0 1 auto;min-height:72px;min-width:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:#fff;border:3px solid var(--kant);border-radius:14px;padding:6px 10px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.del svg{width:40px;height:32px}
+.del.vald{border-color:var(--accent);background:#EAF4F8;box-shadow:0 0 0 4px rgba(43,110,140,.15)}
+.del.pulse{animation:puls 1s ease infinite}
+.del.anvand{opacity:.35}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(232,185,74,.75)}50%{box-shadow:0 0 0 12px rgba(232,185,74,.2)}}
+@keyframes skaka{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+#svarText{min-height:1.4em;font-size:1.02rem;line-height:1.3;margin:0;font-weight:600}
+#svarText.ratt{color:#1a8a44}
+
+/* ---------- slutruta ---------- */
+#ruta{position:fixed;inset:0;background:var(--papper);display:grid;place-items:center;z-index:60;padding:20px}
+.ruteinre{text-align:center;max-width:520px}
+#rutaKotte svg{width:96px;height:96px;margin:0 auto 8px}
+#rutaText{font-size:1.35rem;font-weight:700;margin:.4rem 0}
+#rutaSiffra{font-size:1.1rem;color:var(--damp);margin-bottom:14px}
+#rutaKnapp{min-height:64px;min-width:200px;font-size:1.5rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 30px}
+
+@media (prefers-reduced-motion: reduce){
+  #kotte.hopp{animation:none}
+  .plats.pulse,.del.pulse{animation:none;border-color:var(--guld);border-width:5px}
+  .plats.felval{animation:none}
+}
+@media (max-width:700px){
+  #fragText{font-size:1.05rem}
+  #platser{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+  .plats[data-slot="cpu"]{grid-column:1;grid-row:1}
+  .plats[data-slot="ram"]{grid-column:2;grid-row:1}
+  .plats[data-slot="ssd"]{grid-column:1;grid-row:2}
+  .plats[data-slot="gpu"]{grid-column:2;grid-row:2}
+  .plats[data-slot="nat"]{grid-column:1;grid-row:3}
+  .plats[data-slot="flakt"]{grid-column:2;grid-row:3}
+  .plats[data-slot="natagg"]{grid-column:1/3;grid-row:4}
+  .del{min-width:72px;min-height:64px;font-size:.82rem;padding:4px 6px}
+  .del svg{width:32px;height:26px}
+  #kotte{width:38px;height:38px}
+}
+@media (max-height:640px){
+  #fragText{font-size:1rem}
+  .del{min-height:58px}
+}
