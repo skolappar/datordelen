@@ -84,6 +84,8 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 
 #svarText{min-height:1.4em;font-size:1.02rem;line-height:1.3;margin:0;font-weight:600}
 #svarText.ratt{color:#1a8a44}
+.nastarad{flex:0 0 auto;display:flex;justify-content:center;margin:0}
+.nastarad .play{margin:0}
 
 /* ---------- slutruta ---------- */
 #ruta{position:fixed;inset:0;background:var(--papper);display:grid;place-items:center;z-index:60;padding:20px}
