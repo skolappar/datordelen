@@ -154,6 +154,7 @@ function startaBild(tyst) {
 
 function startaNiva(nr, tyst) {
   S.niva = nr; S.i = 0;
+  S.stjarnor[nr] = 0; /* a level played again counts again, never above its five */
   skicka('level', nr + 1);
   $('#nivaKnapp').textContent = niva().namn;
   $('#ruta').hidden = true;
