@@ -118,7 +118,13 @@ function byggPlatser() {
 function byggBricka() {
   const box = $('#bricka');
   box.innerHTML = '';
-  uppgift().bricka.forEach(function (id) {
+  /* the right part is first in the data – shuffle the tray so it is not always the first card */
+  const delar = uppgift().bricka.slice();
+  for (let k = delar.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    const t = delar[k]; delar[k] = delar[j]; delar[j] = t;
+  }
+  delar.forEach(function (id) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'del';
